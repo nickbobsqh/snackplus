@@ -8,7 +8,7 @@ let penPicked = false, penChoice = ''; // penChoice is set only when the user pi
 const T = {
   en: {
     appLabel: 'School', theme: 'Theme', th_snack: 'SNACK+', th_light: 'White and blue', th_dark: 'Black and blue', th_green: 'Green', th_cream: 'Cream', th_pink: 'Pink',
-    notes: 'Notes', notePh: 'Write here…', addImage: 'Image', addText: 'Text', removeImage: 'Remove', noteImg: 'Note image', imageTooBig: 'Image is too large to save.', clearInk: 'Clear drawing', toolSelect: 'Move', toolPen: 'Pen', toolErase: 'Eraser', toolLine: 'Line', textSize: 'Text size', penSize: 'Pen size', resetSize: 'Reset size',
+    notes: 'Notes', boardTitle: 'Whiteboard', notePh: 'Write here…', addImage: 'Image', addText: 'Text', removeImage: 'Remove', noteImg: 'Note image', imageTooBig: 'Image is too large to save.', clearInk: 'Clear drawing', toolSelect: 'Move', toolPen: 'Pen', toolErase: 'Eraser', toolLine: 'Line', textSize: 'Text size', penSize: 'Pen size', resetSize: 'Reset size',
     schedule: 'Schedule', homework: 'Homework', exams: 'Exams', profile: 'Profile', online: 'Online classes', linksH: 'Class links', onlineSchedule: 'Online class schedule', linkName: 'Class name', linkUrl: 'Link (https://…)', addLink: '+ Add link', openLink: 'Open',
     name: 'Name', school: 'School', grade: 'Grade', classGroup: 'Class', years: 'Years', lastLogin: 'Last login', date: 'Date',
     firstVisit: 'First visit', noPhoto: 'No photo', photoAlt: 'Profile photo',
@@ -35,7 +35,7 @@ const T = {
   },
   fa: {
     appLabel: 'مدرسه', theme: 'پوسته', th_snack: 'SNACK+', th_light: 'سفید و آبی', th_dark: 'سیاه و آبی', th_green: 'سبز', th_cream: 'کرمی', th_pink: 'صورتی',
-    notes: 'یادداشت‌ها', notePh: 'اینجا بنویسید…', addImage: 'تصویر', addText: 'متن', removeImage: 'حذف', noteImg: 'تصویر یادداشت', imageTooBig: 'تصویر برای ذخیره کردن خیلی بزرگ است.', clearInk: 'پاک کردن نقاشی', toolSelect: 'جابه‌جایی', toolPen: 'قلم', toolErase: 'پاک‌کن', toolLine: 'خط', textSize: 'اندازه متن', penSize: 'اندازه قلم', resetSize: 'بازنشانی اندازه',
+    notes: 'یادداشت‌ها', boardTitle: 'تخته یادداشت', notePh: 'اینجا بنویسید…', addImage: 'تصویر', addText: 'متن', removeImage: 'حذف', noteImg: 'تصویر یادداشت', imageTooBig: 'تصویر برای ذخیره کردن خیلی بزرگ است.', clearInk: 'پاک کردن نقاشی', toolSelect: 'جابه‌جایی', toolPen: 'قلم', toolErase: 'پاک‌کن', toolLine: 'خط', textSize: 'اندازه متن', penSize: 'اندازه قلم', resetSize: 'بازنشانی اندازه',
     schedule: 'برنامه', homework: 'تکالیف', exams: 'امتحان‌ها', profile: 'پروفایل', online: 'کلاس‌های آنلاین', linksH: 'لینک کلاس‌ها', onlineSchedule: 'برنامه کلاس‌های آنلاین', linkName: 'نام کلاس', linkUrl: 'لینک (https://…)', addLink: '+ افزودن لینک', openLink: 'باز کردن',
     name: 'نام', school: 'مدرسه', grade: 'پایه', classGroup: 'کلاس', years: 'سال تحصیلی', lastLogin: 'آخرین ورود', date: 'تاریخ',
     firstVisit: 'اولین بازدید', noPhoto: 'بدون عکس', photoAlt: 'عکس پروفایل',
@@ -225,7 +225,7 @@ function render() {
   const tabs = document.getElementById('tabs');
   tabs.replaceChildren(...TABS.map(id => $('button', {
     class: id === D.ui.tab ? 'on' : '',
-    text: t(id),
+    text: id === 'notes' ? t('boardTitle') : t(id),
     'aria-selected': String(id === D.ui.tab),
     on: { click: () => { D.ui.tab = id; save(); render(); } },
   })));
