@@ -16,7 +16,7 @@ const T = {
     cornerLabel: 'Day / Period', cornerLabelRtl: 'Period / Day', hourPh: 'Hour', dayPh: 'Day', cellPh: '—',
     removeHour: 'Remove hour', removeDay: 'Remove day', addDay: '+ Add day', addHour: '+ Add hour',
     menu: 'Menu', rtlSwitch: 'RTL',
-    exportSchedule: 'Export schedule (A4)', scheduleEmpty: 'Nothing to export yet', scheduleExported: 'Schedule image saved',
+    exportSchedule: 'Export schedule (A4)', exportBoard: 'Export whiteboard (A4)', boardExported: 'Whiteboard image saved', scheduleEmpty: 'Nothing to export yet', scheduleExported: 'Schedule image saved',
     remove: 'Remove', nothing: 'Nothing here yet.',
     required: 'Required', optional: 'Optional', addRequired: '+ Add required', addOptional: '+ Add optional',
     search: 'Search', done: 'Done', daysLeft: n => n === 0 ? 'Today' : n + ' days', overdue: 'Overdue', noMatch: 'No matches.',
@@ -43,7 +43,7 @@ const T = {
     cornerLabel: 'روز / زنگ', cornerLabelRtl: 'زنگ / روز', hourPh: 'ساعت', dayPh: 'روز', cellPh: '—',
     removeHour: 'حذف ساعت', removeDay: 'حذف روز', addDay: '+ افزودن روز', addHour: '+ افزودن ساعت',
     menu: 'منو', rtlSwitch: 'راست‌چین',
-    exportSchedule: 'خروجی برنامه (A4)', scheduleEmpty: 'چیزی برای خروجی گرفتن نیست', scheduleExported: 'تصویر برنامه ذخیره شد',
+    exportSchedule: 'خروجی برنامه (A4)', exportBoard: 'خروجی تخته یادداشت (A4)', boardExported: 'تصویر تخته ذخیره شد', scheduleEmpty: 'چیزی برای خروجی گرفتن نیست', scheduleExported: 'تصویر برنامه ذخیره شد',
     remove: 'حذف', nothing: 'هنوز چیزی اضافه نشده.',
     required: 'اجباری', optional: 'اختیاری', addRequired: '+ افزودن اجباری', addOptional: '+ افزودن اختیاری',
     search: 'جستجو', done: 'انجام شد', daysLeft: n => n === 0 ? 'امروز' : num(n) + ' روز مانده', overdue: 'گذشته', noMatch: 'موردی پیدا نشد.',
@@ -535,6 +535,74 @@ function list(arr, fields, placeholders, addLabel, opts = {}) {
 }
 
 const BOARD_W = 2000, BOARD_H = 1400;
+// Exports the whiteboard (items + ink) as an A4 landscape PNG, scaled to fit.
+async function exportBoardA4() {
+  if (document.fonts) await document.fonts.ready;
+  const W = 3508, H = 2480, M = 150;
+  const tv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const loadImg = (src) => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+  const s = Math.min((W - 2 * M) / BOARD_W, (H - 2 * M) / BOARD_H);
+  const ox = (W - BOARD_W * s) / 2, oy = (H - BOARD_H * s) / 2;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  g.fillStyle = tv('--board') || tv('--panel');
+  g.fillRect(0, 0, W, H);
+  g.save();
+  g.translate(ox, oy); g.scale(s, s);
+  g.fillStyle = tv('--panel');
+  g.fillRect(0, 0, BOARD_W, BOARD_H);
+  // items first
+  for (const it of D.notes.items) {
+    if (it.t === 'text') {
+      g.fillStyle = tv('--text');
+      g.font = `400 ${Math.round(28)}px Inter, Vazirmatn, Vazir, Tahoma, system-ui, sans-serif`;
+      g.textBaseline = 'top';
+      const maxW = it.w - 24;
+      let line = '', y = it.y + 12;
+      const words = (it.v || '').split(/(\s+)/);
+      for (const w of words) {
+        const test = line + w;
+        if (g.measureText(test).width > maxW && line) { g.fillText(line.trimEnd(), it.x + 12, y); line = w.trimStart(); y += 36; }
+        else line = test;
+      }
+      if (line) g.fillText(line.trimEnd(), it.x + 12, y);
+    } else if (it.src) {
+      const im = await loadImg(it.src);
+      if (im) {
+        const k = Math.min(it.w / im.width, it.h / im.height);
+        const w = im.width * k, h = im.height * k;
+        g.drawImage(im, it.x + (it.w - w) / 2, it.y + (it.h - h) / 2, w, h);
+      }
+    }
+  }
+  // ink on its own layer so erasers only remove strokes
+  const ink = document.createElement('canvas');
+  ink.width = BOARD_W; ink.height = BOARD_H;
+  const ig = ink.getContext('2d');
+  ig.lineCap = ig.lineJoin = 'round';
+  D.notes.strokes.forEach(st => {
+    if (!st.pts.length) return;
+    ig.strokeStyle = st.c; ig.lineWidth = st.w;
+    ig.globalCompositeOperation = st.e ? 'destination-out' : 'source-over';
+    ig.beginPath(); ig.moveTo(st.pts[0][0], st.pts[0][1]);
+    st.pts.slice(1).forEach(p => ig.lineTo(p[0], p[1]));
+    ig.stroke();
+  });
+  g.drawImage(ink, 0, 0, BOARD_W, BOARD_H);
+  g.restore();
+  cv.toBlob(blob => {
+    if (!blob) { toast('Export failed'); return; }
+    const url = URL.createObjectURL(blob);
+    const a = $('a', { href: url, download: 'snack-school-whiteboard-A4.png' });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast(t('boardExported'));
+  }, 'image/png');
+}
+
 function notes() {
   const N = D.notes;
   const board = $('div', { class: 'board' });
@@ -582,7 +650,8 @@ function notes() {
   });
   const addImg = btn(t('addImage'), () => file.click());
   const clearBtn = btn(t('clearInk'), () => { if (confirm(t('confirmRemove'))) { N.strokes = []; drawAll(); save(); } });
-  tools.append(toolBtn('select', t('toolSelect')), toolBtn('pen', t('toolPen')), toolBtn('erase', t('toolErase')), colorIn, sizeIn, addText, addImg, clearBtn, file);
+  const exportBtn = btn(t('exportBoard'), () => exportBoardA4());
+  tools.append(toolBtn('select', t('toolSelect')), toolBtn('pen', t('toolPen')), toolBtn('erase', t('toolErase')), colorIn, sizeIn, addText, addImg, clearBtn, exportBtn, file);
   refreshTools();
 
   // items
