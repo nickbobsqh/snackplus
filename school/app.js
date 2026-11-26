@@ -534,7 +534,7 @@ function list(arr, fields, placeholders, addLabel, opts = {}) {
   return wrap;
 }
 
-const BOARD_W = 2000, BOARD_H = 1400;
+const BOARD_W = 2000, BOARD_H = 1414; // A4 landscape ratio (1.4142)
 // Exports the whiteboard (items + ink) as an A4 landscape PNG, scaled to fit.
 async function exportBoardA4() {
   if (document.fonts) await document.fonts.ready;
@@ -610,7 +610,18 @@ function notes() {
   const ctx = canvas.getContext('2d');
   const inner = $('div', { class: 'board-inner' }, canvas);
   board.append(inner);
+  // Logical board space is fixed (BOARD_W x BOARD_H); the screen size is derived from the window.
+  let scale = 1;
+  const fit = () => {
+    const dpr = window.devicePixelRatio || 1;
+    scale = board.clientWidth / BOARD_W || 1;
+    inner.style.transform = `scale(${scale})`;
+    canvas.width = Math.round(BOARD_W * scale * dpr);
+    canvas.height = Math.round(BOARD_H * scale * dpr);
+    drawAll();
+  };
   const drawAll = () => {
+    ctx.setTransform(canvas.width / BOARD_W, 0, 0, canvas.height / BOARD_H, 0, 0);
     ctx.clearRect(0, 0, BOARD_W, BOARD_H);
     ctx.lineCap = ctx.lineJoin = 'round';
     N.strokes.forEach(st => {
@@ -715,7 +726,8 @@ function notes() {
   const endInk = () => { if (cur) { cur = null; save(); } };
   canvas.addEventListener('pointerup', endInk);
   canvas.addEventListener('pointercancel', endInk);
-  drawAll();
+  new ResizeObserver(fit).observe(board);
+  fit();
 
   // mirror inner sizing to board so scrolling works
   return $('section', { class: 'card notes' },

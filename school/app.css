@@ -351,10 +351,10 @@ tr:last-child > * { border-bottom: 0; }
   border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; outline: none;
 }
 .notes-text:focus { border-color: var(--accent); }
-.board { position: relative; overflow: auto; height: 62vh; min-height: 420px; border-radius: 6px; border: 1px solid var(--line);
-  background: var(--board); touch-action: pan-x pan-y; }
-.board-inner { position: relative; width: 2000px; height: 1400px; }
-.board-ink { position: absolute; inset: 0; width: 2000px; height: 1400px; touch-action: none; cursor: crosshair; }
+.board { position: relative; overflow: hidden; width: min(100%, calc(75vh * 1.4142)); aspect-ratio: 1.4142 / 1; margin: 0 auto;
+  border-radius: 6px; border: 1px solid var(--line); background: var(--board); touch-action: none; }
+.board-inner { position: absolute; left: 0; top: 0; width: 2000px; height: 1414px; transform-origin: 0 0; }
+.board-ink { position: absolute; left: 0; top: 0; width: 2000px; height: 1414px; touch-action: none; cursor: crosshair; }
 .board-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
 .board-tools input[type=color] { width: 38px; height: 34px; border: none; background: none; padding: 0; }
 .board-item { position: absolute; box-sizing: border-box; border-radius: 4px; background: var(--panel); border: 1px solid var(--accent);
@@ -479,7 +479,7 @@ table, .table-wrap, .scroll, .tbl { border-radius: var(--shape-l); overflow: hid
   input, select, textarea, .ed, .select, .date-pick, .notes-text { font-size: 16px; max-width: 100%; }
 
   /* Whiteboard: taller area that scrolls, toolbar wraps */
-  .board { height: 58vh; min-height: 300px; touch-action: pan-x pan-y; }
+  .board { width: 100%; }
   .board-tools { gap: 6px; }
   .board-tools input[type=range] { width: 120px; }
   .notes-text { min-height: 160px; }
