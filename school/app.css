@@ -33,6 +33,19 @@ html[data-theme="cream"] {
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; }
 
+@font-face {
+  font-family: 'Shabnam';
+  src: url('Shabnam-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Some Time Later';
+  src: url('Some Time Later.otf') format('opentype');
+  font-display: swap;
+}
+
 body {
   color: var(--text);
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -355,13 +368,33 @@ tr:last-child > * { border-bottom: 0; }
   border-radius: 6px; border: 1px solid var(--line); background: var(--board); touch-action: none; }
 .board-inner { position: absolute; left: 0; top: 0; width: 2000px; height: 1414px; transform-origin: 0 0; }
 .board-ink { position: absolute; left: 0; top: 0; width: 2000px; height: 1414px; touch-action: none; cursor: crosshair; }
-.board-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.export-row { display: flex; justify-content: center; margin-top: 16px; }
+.board-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-bottom: 12px; }
+.board-tools input[type=range] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: var(--panel-2); outline: none; cursor: pointer; }
+.board-tools input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 0; }
+.board-tools input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 0; }
+.board-tools input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--panel-2); }
+.board-tools input[type=range]:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.board-area { --board-w: min(calc(100vw - 300px), calc(64vh * 1.4142)); --board-h: calc(var(--board-w) / 1.4142); display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; justify-content: center; }
+.board-area > .board { flex: 0 1 auto; min-width: 0; margin: 0; width: var(--board-w); }
+.board-side { display: flex; flex-direction: column; align-items: center; flex: 0 0 40px; width: 40px; height: var(--board-h); }
+.board-side .size-group { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; flex: 1 1 0; height: calc(var(--board-h) / 2); }
+.board-side input[type=range] { width: calc(var(--board-h) / 2 - 136px); height: 6px; margin: calc((var(--board-h) / 2 - 142px) / 2) 0; transform: rotate(-90deg); }
+.board-side input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 0; }
+.board-side input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 0; }
+.board-side input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--panel-2); }
+.board-side input[type=range] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: var(--panel-2); outline: none; cursor: pointer; }
+.size-reset { width: 40px; height: 40px; }
+.board-side .size-label { writing-mode: horizontal-tb; }
+.size-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.size-label { font-size: 13px; font-weight: 600; color: var(--muted, var(--text)); }
+.board-size-num { width: 48px; height: 48px; box-sizing: border-box; padding: 0; text-align: center; border: 0; border-radius: 12px; background: var(--panel-2); color: var(--text); font: inherit; }
 .board-tools input[type=color] { width: 38px; height: 34px; border: none; background: none; padding: 0; }
 .board-item { position: absolute; box-sizing: border-box; border-radius: 4px; background: var(--panel); border: 1px solid var(--accent);
   box-shadow: none; overflow: hidden; }
 .board-item.img { background: var(--panel); border-color: var(--line); }
 .board-item img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; user-select: none; }
-.board-text { width: 100%; height: calc(100% - 22px); box-sizing: border-box; border: none; background: transparent; color: inherit; resize: none; padding: 30px 8px 8px; font: inherit; outline: none; }
+.board-text { width: 100%; height: calc(100% - 22px); box-sizing: border-box; border: none; background: transparent; color: inherit; resize: none; padding: 30px 10px 10px; font-family: 'Some Time Later', Shabnam, Vazirmatn, Vazir, Tahoma, sans-serif; font-size: 40px; line-height: 52px; outline: none; overflow: auto; }
 .board-grip { position: absolute; top: 0; left: 0; right: 0; height: 22px; cursor: move; background: var(--hover); }
 .board-del { position: absolute; top: 0; right: 2px; width: 22px; height: 22px; border: none; background: none; color: var(--text); cursor: pointer; font-size: 16px; line-height: 1; }
 .board-resize { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; background: var(--accent); }

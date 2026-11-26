@@ -8,7 +8,7 @@ let penPicked = false, penChoice = ''; // penChoice is set only when the user pi
 const T = {
   en: {
     appLabel: 'School', theme: 'Theme', th_snack: 'SNACK+', th_light: 'White and blue', th_dark: 'Black and blue', th_green: 'Green', th_cream: 'Cream', th_pink: 'Pink',
-    notes: 'Notes', notePh: 'Write here…', addImage: 'Image', addText: 'Text', removeImage: 'Remove', noteImg: 'Note image', imageTooBig: 'Image is too large to save.', clearInk: 'Clear drawing', toolSelect: 'Move', toolPen: 'Pen', toolErase: 'Eraser',
+    notes: 'Notes', notePh: 'Write here…', addImage: 'Image', addText: 'Text', removeImage: 'Remove', noteImg: 'Note image', imageTooBig: 'Image is too large to save.', clearInk: 'Clear drawing', toolSelect: 'Move', toolPen: 'Pen', toolErase: 'Eraser', toolLine: 'Line', textSize: 'Text size', penSize: 'Pen size', resetSize: 'Reset size',
     schedule: 'Schedule', homework: 'Homework', exams: 'Exams', profile: 'Profile', online: 'Online classes', linksH: 'Class links', onlineSchedule: 'Online class schedule', linkName: 'Class name', linkUrl: 'Link (https://…)', addLink: '+ Add link', openLink: 'Open',
     name: 'Name', school: 'School', grade: 'Grade', classGroup: 'Class', years: 'Years', lastLogin: 'Last login', date: 'Date',
     firstVisit: 'First visit', noPhoto: 'No photo', photoAlt: 'Profile photo',
@@ -16,7 +16,7 @@ const T = {
     cornerLabel: 'Day / Period', cornerLabelRtl: 'Period / Day', hourPh: 'Hour', dayPh: 'Day', cellPh: '—',
     removeHour: 'Remove hour', removeDay: 'Remove day', addDay: '+ Add day', addHour: '+ Add hour',
     menu: 'Menu', rtlSwitch: 'RTL',
-    exportSchedule: 'Export schedule (A4)', exportBoard: 'Export whiteboard (A4)', boardExported: 'Whiteboard image saved', scheduleEmpty: 'Nothing to export yet', scheduleExported: 'Schedule image saved',
+    exportSchedule: 'Export schedule (A4)', exportBoard: 'Export whiteboard (A4)', undo: 'Undo', redo: 'Redo', boardExported: 'Whiteboard image saved', scheduleEmpty: 'Nothing to export yet', scheduleExported: 'Schedule image saved',
     remove: 'Remove', nothing: 'Nothing here yet.',
     required: 'Required', optional: 'Optional', addRequired: '+ Add required', addOptional: '+ Add optional',
     search: 'Search', done: 'Done', daysLeft: n => n === 0 ? 'Today' : n + ' days', overdue: 'Overdue', noMatch: 'No matches.',
@@ -35,7 +35,7 @@ const T = {
   },
   fa: {
     appLabel: 'مدرسه', theme: 'پوسته', th_snack: 'SNACK+', th_light: 'سفید و آبی', th_dark: 'سیاه و آبی', th_green: 'سبز', th_cream: 'کرمی', th_pink: 'صورتی',
-    notes: 'یادداشت‌ها', notePh: 'اینجا بنویسید…', addImage: 'تصویر', addText: 'متن', removeImage: 'حذف', noteImg: 'تصویر یادداشت', imageTooBig: 'تصویر برای ذخیره کردن خیلی بزرگ است.', clearInk: 'پاک کردن نقاشی', toolSelect: 'جابه‌جایی', toolPen: 'قلم', toolErase: 'پاک‌کن',
+    notes: 'یادداشت‌ها', notePh: 'اینجا بنویسید…', addImage: 'تصویر', addText: 'متن', removeImage: 'حذف', noteImg: 'تصویر یادداشت', imageTooBig: 'تصویر برای ذخیره کردن خیلی بزرگ است.', clearInk: 'پاک کردن نقاشی', toolSelect: 'جابه‌جایی', toolPen: 'قلم', toolErase: 'پاک‌کن', toolLine: 'خط', textSize: 'اندازه متن', penSize: 'اندازه قلم', resetSize: 'بازنشانی اندازه',
     schedule: 'برنامه', homework: 'تکالیف', exams: 'امتحان‌ها', profile: 'پروفایل', online: 'کلاس‌های آنلاین', linksH: 'لینک کلاس‌ها', onlineSchedule: 'برنامه کلاس‌های آنلاین', linkName: 'نام کلاس', linkUrl: 'لینک (https://…)', addLink: '+ افزودن لینک', openLink: 'باز کردن',
     name: 'نام', school: 'مدرسه', grade: 'پایه', classGroup: 'کلاس', years: 'سال تحصیلی', lastLogin: 'آخرین ورود', date: 'تاریخ',
     firstVisit: 'اولین بازدید', noPhoto: 'بدون عکس', photoAlt: 'عکس پروفایل',
@@ -43,7 +43,7 @@ const T = {
     cornerLabel: 'روز / زنگ', cornerLabelRtl: 'زنگ / روز', hourPh: 'ساعت', dayPh: 'روز', cellPh: '—',
     removeHour: 'حذف ساعت', removeDay: 'حذف روز', addDay: '+ افزودن روز', addHour: '+ افزودن ساعت',
     menu: 'منو', rtlSwitch: 'راست‌چین',
-    exportSchedule: 'خروجی برنامه (A4)', exportBoard: 'خروجی تخته یادداشت (A4)', boardExported: 'تصویر تخته ذخیره شد', scheduleEmpty: 'چیزی برای خروجی گرفتن نیست', scheduleExported: 'تصویر برنامه ذخیره شد',
+    exportSchedule: 'خروجی برنامه (A4)', exportBoard: 'خروجی تخته یادداشت (A4)', undo: 'بازگردانی', redo: 'انجام دوباره', boardExported: 'تصویر تخته ذخیره شد', scheduleEmpty: 'چیزی برای خروجی گرفتن نیست', scheduleExported: 'تصویر برنامه ذخیره شد',
     remove: 'حذف', nothing: 'هنوز چیزی اضافه نشده.',
     required: 'اجباری', optional: 'اختیاری', addRequired: '+ افزودن اجباری', addOptional: '+ افزودن اختیاری',
     search: 'جستجو', done: 'انجام شد', daysLeft: n => n === 0 ? 'امروز' : num(n) + ' روز مانده', overdue: 'گذشته', noMatch: 'موردی پیدا نشد.',
@@ -472,12 +472,12 @@ function schedule(S = D.schedule, exportable = true) {
 
   tbl.setAttribute('dir', D.ui.schedRtl ? 'rtl' : 'ltr');
   return $('section', { class: 'card' },
-    $('div', { class: 'table-wrap' }, tbl),
     $('div', { class: 'actions' },
       btn(t('addDay'), () => { S.days.push(''); save(); render(); }),
       btn(t('addHour'), () => { S.hours.push(ord(S.hours.length + 1)); save(); render(); }),
-      exportable ? btn(t('exportSchedule'), () => exportSchedule(), 'primary') : null,
-      btn(t('rtlSwitch') + ': ' + (D.ui.schedRtl ? 'ON' : 'OFF'), () => { D.ui.schedRtl = !D.ui.schedRtl; save(); render(); })));
+      btn(t('rtlSwitch') + ': ' + (D.ui.schedRtl ? 'ON' : 'OFF'), () => { D.ui.schedRtl = !D.ui.schedRtl; save(); render(); })),
+    $('div', { class: 'table-wrap' }, tbl),
+    exportable ? $('div', { class: 'export-row' }, btn(t('exportSchedule'), () => exportSchedule())) : null);
 }
 
 /* ---------- Lists (homework / exams) ---------- */
@@ -537,7 +537,7 @@ function list(arr, fields, placeholders, addLabel, opts = {}) {
 const BOARD_W = 2000, BOARD_H = 1414; // A4 landscape ratio (1.4142)
 // Exports the whiteboard (items + ink) as an A4 landscape PNG, scaled to fit.
 async function exportBoardA4() {
-  if (document.fonts) await document.fonts.ready;
+  if (document.fonts) { await document.fonts.load("28px 'Some Time Later'"); await document.fonts.load("28px Shabnam", 'سلام'); await document.fonts.ready; }
   const W = 3508, H = 2480, M = 150;
   const tv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const loadImg = (src) => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
@@ -550,23 +550,31 @@ async function exportBoardA4() {
   g.fillRect(0, 0, W, H);
   g.save();
   g.translate(ox, oy); g.scale(s, s);
+  g.beginPath(); g.roundRect(0, 0, BOARD_W, BOARD_H, 60); g.clip();
   g.fillStyle = tv('--panel');
   g.fillRect(0, 0, BOARD_W, BOARD_H);
   // items first
   for (const it of D.notes.items) {
     if (it.t === 'text') {
-      g.fillStyle = tv('--text');
-      g.font = `400 ${Math.round(28)}px Inter, Vazirmatn, Vazir, Tahoma, system-ui, sans-serif`;
+      g.save();
+      g.beginPath(); g.rect(it.x, it.y, it.w, it.h); g.clip();
+      g.fillStyle = it.c || tv('--text');
+      const fs = it.fs || 40, lh = Math.round(fs * 1.3);
+      g.font = `400 ${fs}px 'Some Time Later', Shabnam, Vazirmatn, Vazir, Tahoma, system-ui, sans-serif`;
       g.textBaseline = 'top';
-      const maxW = it.w - 24;
-      let line = '', y = it.y + 12;
-      const words = (it.v || '').split(/(\s+)/);
-      for (const w of words) {
-        const test = line + w;
-        if (g.measureText(test).width > maxW && line) { g.fillText(line.trimEnd(), it.x + 12, y); line = w.trimStart(); y += 36; }
-        else line = test;
+      const maxW = it.w - 20;
+      const fm = g.measureText('Hg');
+      let y = it.y + 30 + (lh - (fm.fontBoundingBoxAscent + fm.fontBoundingBoxDescent)) / 2;
+      for (const para of (it.v || '').split('\n')) {
+        let line = '';
+        for (const w of para.split(/(\s+)/)) {
+          const test = line + w;
+          if (g.measureText(test).width > maxW && line) { g.fillText(line.trimEnd(), it.x + 10, y); line = w.trimStart(); y += lh; }
+          else line = test;
+        }
+        g.fillText(line.trimEnd(), it.x + 10, y); y += lh;
       }
-      if (line) g.fillText(line.trimEnd(), it.x + 12, y);
+      g.restore();
     } else if (it.src) {
       const im = await loadImg(it.src);
       if (im) {
@@ -603,6 +611,34 @@ async function exportBoardA4() {
   }, 'image/png');
 }
 
+// Whiteboard undo/redo: snapshots of items + strokes. Stacks live at module level so they survive re-renders.
+const hist = { undo: [], redo: [] };
+let histBtns = [];
+const boardSnap = () => JSON.stringify({ items: D.notes.items, strokes: D.notes.strokes });
+// Call boardRec() before a change; the returned function records the old state if something changed.
+const boardRec = () => {
+  const before = boardSnap();
+  return () => {
+    if (boardSnap() === before) return;
+    hist.undo.push(before);
+    if (hist.undo.length > 100) hist.undo.shift();
+    hist.redo.length = 0;
+    refreshHist();
+  };
+};
+const refreshHist = () => histBtns.forEach(([b, k]) => { b.disabled = !hist[k].length; });
+const boardApply = (s) => { const v = JSON.parse(s); D.notes.items = v.items; D.notes.strokes = v.strokes; save(); render(); };
+function boardUndo() { if (!hist.undo.length) return; hist.redo.push(boardSnap()); boardApply(hist.undo.pop()); }
+function boardRedo() { if (!hist.redo.length) return; hist.undo.push(boardSnap()); boardApply(hist.redo.pop()); }
+document.addEventListener('keydown', e => {
+  if (D.ui.tab !== 'notes' || !(e.ctrlKey || e.metaKey)) return;
+  const tag = e.target.tagName || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable) return; // keep native undo in text fields
+  const k = e.key.toLowerCase();
+  if (k === 'z' && !e.shiftKey) { e.preventDefault(); boardUndo(); }
+  else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); boardRedo(); }
+});
+
 function notes() {
   const N = D.notes;
   const board = $('div', { class: 'board' });
@@ -637,32 +673,60 @@ function notes() {
   const pos = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) * BOARD_W / r.width, (e.clientY - r.top) * BOARD_H / r.height]; };
 
   // tool bar
-  let tool = 'select', color = penPicked ? penChoice : tv('--logo'), size = 4;
+  let tool = 'select', color = penPicked ? penChoice : tv('--logo'), size = 6;
   const tools = $('div', { class: 'board-tools' });
   const toolBtn = (id, label) => { const b = btn(label, () => { tool = id; refreshTools(); }, ''); b.dataset.tool = id; return b; };
   const colorIn = $('input', { type: 'color', value: color, title: 'Color' });
   colorIn.addEventListener('input', () => { color = penChoice = colorIn.value; penPicked = true; });
-  const sizeIn = $('input', { type: 'range', min: 2, max: 24, value: size, title: 'Size' });
-  sizeIn.addEventListener('input', () => { size = +sizeIn.value; });
+  const sizeIn = $('input', { type: 'range', min: 2, max: 24, value: size, title: 'Size', class: 'board-size' });
+  const sizeNum = $('input', { type: 'number', min: 2, max: 24, step: 1, value: size, class: 'board-size-num', 'aria-label': 'Pen size' });
+  const setPenSize = v => {
+    v = Math.min(24, Math.max(2, Math.round(+v || 6)));
+    size = v; sizeIn.value = v; sizeNum.value = v;
+  };
+  sizeIn.addEventListener('input', () => setPenSize(sizeIn.value));
+  sizeNum.addEventListener('change', () => setPenSize(sizeNum.value));
+  const resetBtn = (fn) => { const b = $('button', { class: 'icon-btn size-reset', title: t('resetSize'), 'aria-label': t('resetSize'), on: { click: fn } }); b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>'; return b; };
+  const sizeReset = resetBtn(() => setPenSize(6));
+  // text size: applies to the text box being edited, and to new boxes
+  let textSize = 40, activeText = null;
+  const textSizeIn = $('input', { type: 'range', min: 16, max: 96, value: textSize, title: t('textSize'), 'aria-label': t('textSize'), class: 'board-size' });
+  const textSizeNum = $('input', { type: 'number', min: 16, max: 96, step: 1, value: textSize, class: 'board-size-num', 'aria-label': t('textSize') });
+  const setTextSize = v => {
+    v = Math.min(96, Math.max(16, Math.round(+v || 40)));
+    textSize = v;
+    textSizeIn.value = v; textSizeNum.value = v;
+    if (activeText) { activeText.it.fs = v; activeText.ta.style.fontSize = v + 'px'; activeText.ta.style.lineHeight = Math.round(v * 1.3) + 'px'; save(); }
+  };
+  textSizeIn.addEventListener('input', () => setTextSize(textSizeIn.value));
+  textSizeNum.addEventListener('change', () => setTextSize(textSizeNum.value));
+  const textSizeReset = resetBtn(() => setTextSize(40));
   const refreshTools = () => tools.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('primary', b.dataset.tool === tool));
   const addText = btn(t('addText'), () => {
-    const it = { id: 'n' + Date.now().toString(36), t: 'text', x: 60, y: 60, w: 280, h: 120, v: '' };
-    N.items.push(it); save(); render();
+    const it = { id: 'n' + Date.now().toString(36), t: 'text', x: 60, y: 60, w: 480, h: 220, v: '', c: color, fs: textSize };
+    const done = boardRec();
+    N.items.push(it); done(); save(); render();
   });
   const file = $('input', { type: 'file', accept: 'image/*', hidden: '' });
   file.addEventListener('change', () => {
     const f = file.files[0];
     if (!f) return;
+    const done = boardRec();
     resizePhoto(f, data => {
       const it = { id: 'n' + Date.now().toString(36), t: 'img', x: 80, y: 80, w: 320, h: 240, src: data };
       N.items.push(it);
-      if (save()) render(); else { N.items.pop(); toast(t('imageTooBig')); }
+      if (save()) { done(); render(); } else { N.items.pop(); toast(t('imageTooBig')); }
     }, 1000);
   });
   const addImg = btn(t('addImage'), () => file.click());
-  const clearBtn = btn(t('clearInk'), () => { if (confirm(t('confirmRemove'))) { N.strokes = []; drawAll(); save(); } });
+  const clearBtn = btn(t('clearInk'), () => { if (confirm(t('confirmRemove'))) { const done = boardRec(); N.strokes = []; done(); drawAll(); save(); } });
+  const undoBtn = btn(t('undo'), () => boardUndo());
+  const redoBtn = btn(t('redo'), () => boardRedo());
+  histBtns = [[undoBtn, 'undo'], [redoBtn, 'redo']];
+  refreshHist();
   const exportBtn = btn(t('exportBoard'), () => exportBoardA4());
-  tools.append(toolBtn('select', t('toolSelect')), toolBtn('pen', t('toolPen')), toolBtn('erase', t('toolErase')), colorIn, sizeIn, addText, addImg, clearBtn, exportBtn, file);
+  tools.append(toolBtn('select', t('toolSelect')), toolBtn('pen', t('toolPen')), toolBtn('erase', t('toolErase')), toolBtn('line', t('toolLine')), colorIn, addText, addImg, undoBtn, redoBtn, clearBtn, file);
+  const side = $('div', { class: 'board-side' }, $('div', { class: 'size-group' }, $('span', { class: 'size-label', text: t('penSize') }), sizeIn, sizeNum, sizeReset), $('div', { class: 'size-group' }, $('span', { class: 'size-label', text: t('textSize') }), textSizeIn, textSizeNum, textSizeReset));
   refreshTools();
 
   // items
@@ -675,12 +739,17 @@ function notes() {
     const grip = $('div', { class: 'board-grip' });
     const del = $('button', { class: 'board-del', text: '×', title: t('removeImage') });
     del.addEventListener('pointerdown', e => e.stopPropagation());
-    del.addEventListener('click', e => { e.stopPropagation(); N.items = N.items.filter(x => x !== it); itemEls.delete(it); el.remove(); save(); });
+    del.addEventListener('click', e => { e.stopPropagation(); const done = boardRec(); N.items = N.items.filter(x => x !== it); done(); itemEls.delete(it); el.remove(); save(); });
     if (it.t === 'text') {
       const ta = $('textarea', { class: 'board-text', placeholder: t('notePh'), dir: 'auto' });
       ta.value = it.v || '';
+      ta.style.color = it.c || color;
+      ta.style.fontSize = (it.fs || 40) + 'px'; ta.style.lineHeight = Math.round((it.fs || 40) * 1.3) + 'px';
       ta.addEventListener('input', () => { it.v = ta.value; save(); });
       ta.addEventListener('pointerdown', e => e.stopPropagation());
+      let done = null; // one undo step per editing session
+      ta.addEventListener('focus', () => { done = boardRec(); activeText = { it, ta }; textSizeIn.value = textSizeNum.value = it.fs || textSize; });
+      ta.addEventListener('blur', () => { if (done) done(); done = null; if (activeText && activeText.ta === ta) activeText = null; });
       el.append(ta);
     } else {
       el.append($('img', { src: it.src, alt: t('noteImg'), draggable: 'false' }));
@@ -693,6 +762,7 @@ function notes() {
       e.preventDefault(); e.stopPropagation();
       handle.setPointerCapture(e.pointerId);
       const [sx, sy] = pos(e); const ox = it.x, oy = it.y, ow = it.w, oh = it.h;
+      const done = boardRec();
       const move = ev => {
         const [px, py] = pos(ev); const dx = px - sx, dy = py - sy;
         if (mode === 'move') { it.x = Math.max(0, ox + dx); it.y = Math.max(0, oy + dy); }
@@ -700,7 +770,7 @@ function notes() {
         el.style.left = it.x + 'px'; el.style.top = it.y + 'px';
         el.style.width = it.w + 'px'; el.style.height = it.h + 'px';
       };
-      const up = () => { handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', up); save(); };
+      const up = () => { handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', up); done(); save(); };
       handle.addEventListener('pointermove', move); handle.addEventListener('pointerup', up);
     });
     drag(grip, 'move'); drag(rz, 'resize');
@@ -711,19 +781,22 @@ function notes() {
   N.items.forEach(it => inner.append(mountItem(it)));
 
   // ink
-  let cur = null;
+  let cur = null, inkDone = null;
   canvas.addEventListener('pointerdown', e => {
     if (tool === 'select') return;
     e.preventDefault(); canvas.setPointerCapture(e.pointerId);
     const erase = tool === 'erase';
-    cur = { c: color, w: erase ? size * 3 : size, e: erase, pts: [pos(e)] };
+    inkDone = boardRec();
+    const p0 = pos(e);
+    cur = { c: color, w: erase ? size * 3 : size, e: erase, pts: tool === 'line' ? [p0, p0] : [p0], line: tool === 'line' };
     N.strokes.push(cur); drawAll();
   });
   canvas.addEventListener('pointermove', e => {
     if (!cur) return;
-    cur.pts.push(pos(e)); drawAll();
+    if (cur.line) cur.pts[1] = pos(e); else cur.pts.push(pos(e));
+    drawAll();
   });
-  const endInk = () => { if (cur) { cur = null; save(); } };
+  const endInk = () => { if (cur) { cur = null; if (inkDone) inkDone(); inkDone = null; save(); } };
   canvas.addEventListener('pointerup', endInk);
   canvas.addEventListener('pointercancel', endInk);
   new ResizeObserver(fit).observe(board);
@@ -731,7 +804,7 @@ function notes() {
 
   // mirror inner sizing to board so scrolling works
   return $('section', { class: 'card notes' },
-    $('h2', { text: t('notes') }), tools, board);
+    tools, $('div', { class: 'board-area' }, side, board), $('div', { class: 'export-row' }, exportBtn));
 }
 
 // Search box shared by the homework and exams tabs; it filters rows by title.
