@@ -17,6 +17,31 @@
   ],
   "items": [
     {
+      "id": "SBSP-MCMP",
+      "type": "movie",
+      "title": "SpongeBob SquarePants - Merry Christmas, Mr. Plankton",
+      "year": 2026,
+      "released": "2026-11-27",
+      "added": "2026-11-28",
+      "genres": [
+        "Animation"
+      ],
+      "rating": 7,
+      "description": "\"Merry Christmas, Mr. Plankton\" is a SpongeBob SquarePants episode from season 18. In this episode, when Plankton takes over the North Pole, SpongeBob, Mr. Krabs, and a group of misfits team up to save Christmas.",
+      "director": "",
+      "cast": [
+        "Guest(s):  Lewis Black as Santa Claus"
+      ],
+      "cover": "https://download.esenak.ir/Animation/SpongeBob/Specials%20Covers/S18/MCMP/MCMP_Box_Art_9x16_1080x1920_100726.webp",
+      "banner": "https://download.esenak.ir/Animation/SpongeBob/Specials%20Covers/S18/MCMP/MCMP_Box_Art_16x9_1920x1080_100726.webp",
+      "subbed": false,
+      "dubbed": false,
+      "exclusive": false,
+      "duration": "44m",
+      "url": "download.esenak.ir/Animation/SpongeBob/Shows/SBSP/Encodes/S18/SpongeBob.SquarePants.S18E01E02.720p.HDTV.H.264.DD5.1-theyellowevo.mkv",
+      "downloadable": true
+    },
+    {
       "id": "sbsp",
       "type": "show",
       "title": "SpongeBob SquarePants",
