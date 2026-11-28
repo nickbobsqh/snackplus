@@ -8,7 +8,7 @@ let penPicked = false, penChoice = ''; // penChoice is set only when the user pi
 const T = {
   en: {
     appLabel: 'School', theme: 'Theme', th_snack: 'SNACK+', th_light: 'White and blue', th_dark: 'Black and blue', th_green: 'Green', th_cream: 'Cream', th_pink: 'Pink',
-    notes: 'Notes', boardTitle: 'Whiteboard', notePh: 'Write here…', addImage: 'Image', addText: 'Text', removeImage: 'Remove', noteImg: 'Note image', imageTooBig: 'Image is too large to save.', clearInk: 'Clear drawing', toolSelect: 'Move', toolPen: 'Pen', toolErase: 'Eraser', toolLine: 'Line', textSize: 'Text size', penSize: 'Pen size', resetSize: 'Reset size',
+    notes: 'Notes', boardTitle: 'Whiteboard', notePh: 'Write here…', addImage: 'Image', addText: 'Text', addMath: 'Equation', mathHint: 'LaTeX, e.g. \\frac{a}{b}', removeImage: 'Remove', noteImg: 'Note image', imageTooBig: 'Image is too large to save.', clearInk: 'Clear drawing', toolSelect: 'Move', toolPen: 'Pen', toolErase: 'Eraser', toolLine: 'Line', toolShape: 'Shape', toolCircuit: 'Circuit', sh_rect: 'Rectangle', sh_round: 'Rounded box', sh_ellipse: 'Ellipse', sh_triangle: 'Triangle', sh_diamond: 'Diamond', sh_arrow: 'Arrow', sy_resistor: 'Resistor', sy_capacitor: 'Capacitor', sy_battery: 'Battery', sy_inductor: 'Inductor', sy_lamp: 'Lamp', sy_switch: 'Switch', sy_diode: 'Diode', sy_source: 'AC source', sy_ammeter: 'Ammeter', sy_voltmeter: 'Voltmeter', sy_ground: 'Ground', sy_node: 'Junction dot', textSize: 'Text size', penSize: 'Pen size', resetSize: 'Reset size',
     schedule: 'Schedule', homework: 'Homework', exams: 'Exams', profile: 'Profile', online: 'Online classes', linksH: 'Class links', onlineSchedule: 'Online class schedule', linkName: 'Class name', linkUrl: 'Link (https://…)', addLink: '+ Add link', openLink: 'Open',
     name: 'Name', school: 'School', grade: 'Grade', classGroup: 'Class', years: 'Years', lastLogin: 'Last login', date: 'Date',
     firstVisit: 'First visit', noPhoto: 'No photo', photoAlt: 'Profile photo',
@@ -35,7 +35,7 @@ const T = {
   },
   fa: {
     appLabel: 'مدرسه', theme: 'پوسته', th_snack: 'SNACK+', th_light: 'سفید و آبی', th_dark: 'سیاه و آبی', th_green: 'سبز', th_cream: 'کرمی', th_pink: 'صورتی',
-    notes: 'یادداشت‌ها', boardTitle: 'تخته یادداشت', notePh: 'اینجا بنویسید…', addImage: 'تصویر', addText: 'متن', removeImage: 'حذف', noteImg: 'تصویر یادداشت', imageTooBig: 'تصویر برای ذخیره کردن خیلی بزرگ است.', clearInk: 'پاک کردن نقاشی', toolSelect: 'جابه‌جایی', toolPen: 'قلم', toolErase: 'پاک‌کن', toolLine: 'خط', textSize: 'اندازه متن', penSize: 'اندازه قلم', resetSize: 'بازنشانی اندازه',
+    notes: 'یادداشت‌ها', boardTitle: 'تخته یادداشت', notePh: 'اینجا بنویسید…', addImage: 'تصویر', addText: 'متن', addMath: 'فرمول', mathHint: 'LaTeX، مثلاً \\frac{a}{b}', removeImage: 'حذف', noteImg: 'تصویر یادداشت', imageTooBig: 'تصویر برای ذخیره کردن خیلی بزرگ است.', clearInk: 'پاک کردن نقاشی', toolSelect: 'جابه‌جایی', toolPen: 'قلم', toolErase: 'پاک‌کن', toolLine: 'خط', toolShape: 'شکل', toolCircuit: 'مدار', sh_rect: 'مستطیل', sh_round: 'مستطیل گرد', sh_ellipse: 'بیضی', sh_triangle: 'مثلث', sh_diamond: 'لوزی', sh_arrow: 'پیکان', sy_resistor: 'مقاومت', sy_capacitor: 'خازن', sy_battery: 'باتری', sy_inductor: 'سلف', sy_lamp: 'لامپ', sy_switch: 'کلید', sy_diode: 'دیود', sy_source: 'منبع AC', sy_ammeter: 'آمپرمتر', sy_voltmeter: 'ولتمتر', sy_ground: 'زمین', sy_node: 'نقطه اتصال', textSize: 'اندازه متن', penSize: 'اندازه قلم', resetSize: 'بازنشانی اندازه',
     schedule: 'برنامه', homework: 'تکالیف', exams: 'امتحان‌ها', profile: 'پروفایل', online: 'کلاس‌های آنلاین', linksH: 'لینک کلاس‌ها', onlineSchedule: 'برنامه کلاس‌های آنلاین', linkName: 'نام کلاس', linkUrl: 'لینک (https://…)', addLink: '+ افزودن لینک', openLink: 'باز کردن',
     name: 'نام', school: 'مدرسه', grade: 'پایه', classGroup: 'کلاس', years: 'سال تحصیلی', lastLogin: 'آخرین ورود', date: 'تاریخ',
     firstVisit: 'اولین بازدید', noPhoto: 'بدون عکس', photoAlt: 'عکس پروفایل',
@@ -535,6 +535,60 @@ function list(arr, fields, placeholders, addLabel, opts = {}) {
 }
 
 const BOARD_W = 2000, BOARD_H = 1414; // A4 landscape ratio (1.4142)
+// Draws one ink stroke: freehand, line, shape (bbox drag) or circuit symbol (drag = its two terminals).
+const SHAPES = ['rect', 'round', 'ellipse', 'triangle', 'diamond', 'arrow'];
+const SYMBOLS = ['resistor', 'capacitor', 'battery', 'inductor', 'lamp', 'switch', 'diode', 'source', 'ammeter', 'voltmeter', 'ground', 'node'];
+function drawStroke(g, st) {
+  if (!st.pts.length) return;
+  g.strokeStyle = st.c; g.fillStyle = st.c; g.lineWidth = st.w;
+  g.globalCompositeOperation = st.e ? 'destination-out' : 'source-over';
+  g.beginPath();
+  const [a, b] = [st.pts[0], st.pts[1] || st.pts[0]];
+  if (st.kind === 'shape') {
+    const x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(b[0] - a[0]), h = Math.abs(b[1] - a[1]);
+    if (st.name === 'rect') g.rect(x, y, w, h);
+    else if (st.name === 'round') g.roundRect(x, y, w, h, Math.min(w, h) * 0.25);
+    else if (st.name === 'ellipse') g.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+    else if (st.name === 'triangle') { g.moveTo(x + w / 2, y); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath(); }
+    else if (st.name === 'diamond') { g.moveTo(x + w / 2, y); g.lineTo(x + w, y + h / 2); g.lineTo(x + w / 2, y + h); g.lineTo(x, y + h / 2); g.closePath(); }
+    else if (st.name === 'arrow') {
+      g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]);
+      const an = Math.atan2(b[1] - a[1], b[0] - a[0]), hl = Math.max(24, st.w * 4);
+      g.moveTo(b[0] - hl * Math.cos(an - 0.5), b[1] - hl * Math.sin(an - 0.5)); g.lineTo(b[0], b[1]); g.lineTo(b[0] - hl * Math.cos(an + 0.5), b[1] - hl * Math.sin(an + 0.5));
+    }
+    g.stroke(); return;
+  }
+  if (st.kind === 'sym') {
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (st.name === 'node') { g.arc(a[0], a[1], st.w * 1.6, 0, Math.PI * 2); g.fill(); return; }
+    if (L < 4) return;
+    g.save(); g.translate(a[0], a[1]); g.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]));
+    const bl = Math.min(L, Math.max(60, Math.min(L * 0.5, 170))), h = bl * 0.3, x0 = (L - bl) / 2;
+    const n = st.name;
+    g.moveTo(0, 0); g.lineTo(x0, 0); g.moveTo(x0 + bl, 0); g.lineTo(L, 0);
+    if (n === 'ground') { g.moveTo(x0 + bl, 0); g.lineTo(L, 0); }
+    g.translate(x0, 0);
+    const X = f => bl * f;
+    if (n === 'resistor') { g.moveTo(0, 0); [[.1, 0], [.2, -h], [.35, h], [.5, -h], [.65, h], [.8, -h], [.9, 0], [1, 0]].forEach(p => g.lineTo(X(p[0]), p[1])); }
+    else if (n === 'capacitor') { g.moveTo(0, 0); g.lineTo(X(.42), 0); g.moveTo(X(.42), -h * 1.3); g.lineTo(X(.42), h * 1.3); g.moveTo(X(.58), -h * 1.3); g.lineTo(X(.58), h * 1.3); g.moveTo(X(.58), 0); g.lineTo(bl, 0); }
+    else if (n === 'battery') { g.moveTo(0, 0); g.lineTo(X(.42), 0); g.moveTo(X(.42), -h * 1.4); g.lineTo(X(.42), h * 1.4); g.moveTo(X(.58), -h * .7); g.lineTo(X(.58), h * .7); g.moveTo(X(.58), 0); g.lineTo(bl, 0); }
+    else if (n === 'inductor') { const r = bl / 8; g.moveTo(0, 0); for (let i = 0; i < 4; i++) g.arc(r * (2 * i + 1), 0, r, Math.PI, 0); g.lineTo(bl, 0); }
+    else if (n === 'lamp') { const r = bl / 2; g.moveTo(bl, 0); g.arc(r, 0, r, 0, Math.PI * 2); const k = r * .7071; g.moveTo(r - k, -k); g.lineTo(r + k, k); g.moveTo(r + k, -k); g.lineTo(r - k, k); }
+    else if (n === 'switch') { g.moveTo(0, 0); g.lineTo(X(.9), -h * 1.6); g.moveTo(bl + g.lineWidth, 0); g.arc(bl, 0, g.lineWidth, 0, Math.PI * 2); g.moveTo(g.lineWidth, 0); g.arc(0, 0, g.lineWidth, 0, Math.PI * 2); }
+    else if (n === 'diode') { g.moveTo(X(.2), -h); g.lineTo(X(.2), h); g.lineTo(X(.8), 0); g.closePath(); g.moveTo(X(.8), -h); g.lineTo(X(.8), h); }
+    else if (n === 'source') { const r = bl / 2; g.moveTo(bl, 0); g.arc(r, 0, r, 0, Math.PI * 2); g.moveTo(r - r * .6, 0); g.bezierCurveTo(r - r * .3, -r * .6, r - r * .15, -r * .6, r, 0); g.bezierCurveTo(r + r * .15, r * .6, r + r * .3, r * .6, r + r * .6, 0); }
+    else if (n === 'ammeter' || n === 'voltmeter') {
+      const r = bl / 2; g.moveTo(bl, 0); g.arc(r, 0, r, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.font = `700 ${Math.round(r * 1.1)}px Inter, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(n === 'ammeter' ? 'A' : 'V', r, 0); g.restore(); return;
+    }
+    else if (n === 'ground') { g.moveTo(0, 0); g.lineTo(X(.3), 0); g.moveTo(X(.3), -h * 1.5); g.lineTo(X(.3), h * 1.5); g.moveTo(X(.5), -h); g.lineTo(X(.5), h); g.moveTo(X(.7), -h * .5); g.lineTo(X(.7), h * .5); }
+    g.stroke(); g.restore(); return;
+  }
+  g.moveTo(st.pts[0][0], st.pts[0][1]);
+  st.pts.slice(1).forEach(p => g.lineTo(p[0], p[1]));
+  g.stroke();
+}
 // Exports the whiteboard (items + ink) as an A4 landscape PNG, scaled to fit.
 async function exportBoardA4() {
   if (document.fonts) { await document.fonts.load("28px 'Some Time Later'"); await document.fonts.load("28px Shabnam", 'سلام'); await document.fonts.ready; }
@@ -559,22 +613,30 @@ async function exportBoardA4() {
       g.save();
       g.beginPath(); g.rect(it.x, it.y, it.w, it.h); g.clip();
       g.fillStyle = it.c || tv('--text');
-      const fs = it.fs || 40, lh = Math.round(fs * 1.3);
+      const fs = it.fs || 60, lh = Math.round(fs * 1.3);
       g.font = `400 ${fs}px 'Some Time Later', Shabnam, Vazirmatn, Vazir, Tahoma, system-ui, sans-serif`;
       g.textBaseline = 'top';
       const maxW = it.w - 20;
       const fm = g.measureText('Hg');
       let y = it.y + 30 + (lh - (fm.fontBoundingBoxAscent + fm.fontBoundingBoxDescent)) / 2;
       for (const para of (it.v || '').split('\n')) {
+        const rtl = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(para);
+        g.direction = rtl ? 'rtl' : 'ltr';
+        g.textAlign = rtl ? 'right' : 'left';
+        const px = rtl ? it.x + it.w - 10 : it.x + 10;
         let line = '';
         for (const w of para.split(/(\s+)/)) {
           const test = line + w;
-          if (g.measureText(test).width > maxW && line) { g.fillText(line.trimEnd(), it.x + 10, y); line = w.trimStart(); y += lh; }
+          if (g.measureText(test).width > maxW && line) { g.fillText(line.trimEnd(), px, y); line = w.trimStart(); y += lh; }
           else line = test;
         }
-        g.fillText(line.trimEnd(), it.x + 10, y); y += lh;
+        g.fillText(line.trimEnd(), px, y); y += lh;
       }
+      g.direction = 'ltr'; g.textAlign = 'left';
       g.restore();
+    } else if (it.t === 'math') {
+      const im = await mathToImage(it, it.c || tv('--text'));
+      if (im) g.drawImage(im, it.x, it.y, it.w, it.h - MATH_SRC_H);
     } else if (it.src) {
       const im = await loadImg(it.src);
       if (im) {
@@ -590,12 +652,7 @@ async function exportBoardA4() {
   const ig = ink.getContext('2d');
   ig.lineCap = ig.lineJoin = 'round';
   D.notes.strokes.forEach(st => {
-    if (!st.pts.length) return;
-    ig.strokeStyle = st.c; ig.lineWidth = st.w;
-    ig.globalCompositeOperation = st.e ? 'destination-out' : 'source-over';
-    ig.beginPath(); ig.moveTo(st.pts[0][0], st.pts[0][1]);
-    st.pts.slice(1).forEach(p => ig.lineTo(p[0], p[1]));
-    ig.stroke();
+    drawStroke(ig, st);
   });
   g.drawImage(ink, 0, 0, BOARD_W, BOARD_H);
   g.restore();
@@ -639,6 +696,26 @@ document.addEventListener('keydown', e => {
   else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); boardRedo(); }
 });
 
+function mathRender(el, v) {
+  try { katex.render(v || '', el, { throwOnError: true, displayMode: true, output: 'html' }); el.classList.remove('bad'); }
+  catch (e) { el.classList.add('bad'); try { katex.render(v || '', el, { throwOnError: false, displayMode: true, output: 'html' }); } catch (_) { el.textContent = v; } }
+}
+const MATH_SRC_H = 76;
+// Rasterizes an equation item (KaTeX HTML + embedded fonts) through an SVG foreignObject.
+async function mathToImage(it, col) {
+  const w = Math.round(it.w), h = Math.round(it.h - MATH_SRC_H);
+  const host = document.createElement('div');
+  host.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+  host.style.cssText = `width:${w}px;height:${h}px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:30px 10px 0;overflow:hidden;font-size:${it.fs || 60}px;color:${col};`;
+  const inner = document.createElement('div');
+  inner.style.cssText = 'max-width:100%;overflow:hidden;';
+  host.append(inner);
+  try { katex.render(it.v || '', inner, { throwOnError: false, displayMode: true, output: 'html' }); } catch (e) { inner.textContent = it.v; }
+  const body = new XMLSerializer().serializeToString(host);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><style>${(window.KATEX_CSS || '').replace(/</g, '&lt;')}.katex-display{margin:0}.katex{text-indent:0}</style><foreignObject width="100%" height="100%">${body}</foreignObject></svg>`;
+  return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+}
+
 function notes() {
   const N = D.notes;
   const board = $('div', { class: 'board' });
@@ -661,19 +738,14 @@ function notes() {
     ctx.clearRect(0, 0, BOARD_W, BOARD_H);
     ctx.lineCap = ctx.lineJoin = 'round';
     N.strokes.forEach(st => {
-      if (!st.pts.length) return;
-      ctx.strokeStyle = st.c; ctx.lineWidth = st.w;
-      ctx.globalCompositeOperation = st.e ? 'destination-out' : 'source-over';
-      ctx.beginPath(); ctx.moveTo(st.pts[0][0], st.pts[0][1]);
-      st.pts.slice(1).forEach(p => ctx.lineTo(p[0], p[1]));
-      ctx.stroke();
+      drawStroke(ctx, st);
     });
     ctx.globalCompositeOperation = 'source-over';
   };
   const pos = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) * BOARD_W / r.width, (e.clientY - r.top) * BOARD_H / r.height]; };
 
   // tool bar
-  let tool = 'select', color = penPicked ? penChoice : tv('--logo'), size = 6;
+  let tool = 'select', color = penPicked ? penChoice : tv('--logo'), size = 12;
   const tools = $('div', { class: 'board-tools' });
   const toolBtn = (id, label) => { const b = btn(label, () => { tool = id; refreshTools(); }, ''); b.dataset.tool = id; return b; };
   const colorIn = $('input', { type: 'color', value: color, title: 'Color' });
@@ -681,29 +753,41 @@ function notes() {
   const sizeIn = $('input', { type: 'range', min: 2, max: 24, value: size, title: 'Size', class: 'board-size' });
   const sizeNum = $('input', { type: 'number', min: 2, max: 24, step: 1, value: size, class: 'board-size-num', 'aria-label': 'Pen size' });
   const setPenSize = v => {
-    v = Math.min(24, Math.max(2, Math.round(+v || 6)));
+    v = Math.min(24, Math.max(2, Math.round(+v || 12)));
     size = v; sizeIn.value = v; sizeNum.value = v;
   };
   sizeIn.addEventListener('input', () => setPenSize(sizeIn.value));
   sizeNum.addEventListener('change', () => setPenSize(sizeNum.value));
   const resetBtn = (fn) => { const b = $('button', { class: 'icon-btn size-reset', title: t('resetSize'), 'aria-label': t('resetSize'), on: { click: fn } }); b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>'; return b; };
-  const sizeReset = resetBtn(() => setPenSize(6));
+  const sizeReset = resetBtn(() => setPenSize(12));
   // text size: applies to the text box being edited, and to new boxes
-  let textSize = 40, activeText = null;
+  let textSize = D.ui.textSize || 60, activeText = null;
   const textSizeIn = $('input', { type: 'range', min: 16, max: 96, value: textSize, title: t('textSize'), 'aria-label': t('textSize'), class: 'board-size' });
   const textSizeNum = $('input', { type: 'number', min: 16, max: 96, step: 1, value: textSize, class: 'board-size-num', 'aria-label': t('textSize') });
   const setTextSize = v => {
-    v = Math.min(96, Math.max(16, Math.round(+v || 40)));
-    textSize = v;
+    v = Math.min(96, Math.max(16, Math.round(+v || 60)));
+    textSize = v; D.ui.textSize = v; save();
     textSizeIn.value = v; textSizeNum.value = v;
     if (activeText) { activeText.it.fs = v; activeText.ta.style.fontSize = v + 'px'; activeText.ta.style.lineHeight = Math.round(v * 1.3) + 'px'; save(); }
   };
   textSizeIn.addEventListener('input', () => setTextSize(textSizeIn.value));
   textSizeNum.addEventListener('change', () => setTextSize(textSizeNum.value));
-  const textSizeReset = resetBtn(() => setTextSize(40));
+  const textSizeReset = resetBtn(() => setTextSize(60));
+  const mkSel = (list, pre, tl) => {
+    const sel = document.createElement('select'); sel.className = 'select tool-sel'; sel.setAttribute('aria-label', t(tl));
+    list.forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = t(pre + k); sel.append(o); });
+    sel.addEventListener('change', () => { tool = tl === 'toolShape' ? 'shape' : 'circuit'; refreshTools(); });
+    return sel;
+  };
+  const shapeSel = mkSel(SHAPES, 'sh_', 'toolShape'), symSel = mkSel(SYMBOLS, 'sy_', 'toolCircuit');
   const refreshTools = () => tools.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('primary', b.dataset.tool === tool));
   const addText = btn(t('addText'), () => {
     const it = { id: 'n' + Date.now().toString(36), t: 'text', x: 60, y: 60, w: 480, h: 220, v: '', c: color, fs: textSize };
+    const done = boardRec();
+    N.items.push(it); done(); save(); render();
+  });
+  const addMath = btn(t('addMath'), () => {
+    const it = { id: 'n' + Date.now().toString(36), t: 'math', x: 60, y: 60, w: 560, h: 300, v: 'x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}', c: color, fs: textSize };
     const done = boardRec();
     N.items.push(it); done(); save(); render();
   });
@@ -725,7 +809,7 @@ function notes() {
   histBtns = [[undoBtn, 'undo'], [redoBtn, 'redo']];
   refreshHist();
   const exportBtn = btn(t('exportBoard'), () => exportBoardA4());
-  tools.append(toolBtn('select', t('toolSelect')), toolBtn('pen', t('toolPen')), toolBtn('erase', t('toolErase')), toolBtn('line', t('toolLine')), colorIn, addText, addImg, undoBtn, redoBtn, clearBtn, file);
+  tools.append(toolBtn('select', t('toolSelect')), toolBtn('pen', t('toolPen')), toolBtn('erase', t('toolErase')), toolBtn('line', t('toolLine')), toolBtn('shape', t('toolShape')), shapeSel, toolBtn('circuit', t('toolCircuit')), symSel, colorIn, addText, addMath, addImg, undoBtn, redoBtn, clearBtn, file);
   const side = $('div', { class: 'board-side' }, $('div', { class: 'size-group' }, $('span', { class: 'size-label', text: t('penSize') }), sizeIn, sizeNum, sizeReset), $('div', { class: 'size-group' }, $('span', { class: 'size-label', text: t('textSize') }), textSizeIn, textSizeNum, textSizeReset));
   refreshTools();
 
@@ -744,13 +828,26 @@ function notes() {
       const ta = $('textarea', { class: 'board-text', placeholder: t('notePh'), dir: 'auto' });
       ta.value = it.v || '';
       ta.style.color = it.c || color;
-      ta.style.fontSize = (it.fs || 40) + 'px'; ta.style.lineHeight = Math.round((it.fs || 40) * 1.3) + 'px';
+      ta.style.fontSize = (it.fs || 60) + 'px'; ta.style.lineHeight = Math.round((it.fs || 60) * 1.3) + 'px';
       ta.addEventListener('input', () => { it.v = ta.value; save(); });
       ta.addEventListener('pointerdown', e => e.stopPropagation());
       let done = null; // one undo step per editing session
       ta.addEventListener('focus', () => { done = boardRec(); activeText = { it, ta }; textSizeIn.value = textSizeNum.value = it.fs || textSize; });
       ta.addEventListener('blur', () => { if (done) done(); done = null; if (activeText && activeText.ta === ta) activeText = null; });
       el.append(ta);
+    } else if (it.t === 'math') {
+      const view = $('div', { class: 'math-view' });
+      view.style.color = it.c || color; view.style.fontSize = (it.fs || 60) + 'px';
+      const src = $('textarea', { class: 'math-src', placeholder: t('mathHint'), dir: 'ltr', spellcheck: 'false' });
+      src.value = it.v || '';
+      const draw = () => mathRender(view, it.v);
+      draw();
+      src.addEventListener('input', () => { it.v = src.value; draw(); save(); });
+      src.addEventListener('pointerdown', e => e.stopPropagation());
+      let done = null;
+      src.addEventListener('focus', () => { done = boardRec(); activeText = { it, ta: view }; textSizeIn.value = textSizeNum.value = it.fs || textSize; });
+      src.addEventListener('blur', () => { if (done) done(); done = null; if (activeText && activeText.ta === view) activeText = null; });
+      el.append(view, src);
     } else {
       el.append($('img', { src: it.src, alt: t('noteImg'), draggable: 'false' }));
     }
@@ -785,10 +882,12 @@ function notes() {
   canvas.addEventListener('pointerdown', e => {
     if (tool === 'select') return;
     e.preventDefault(); canvas.setPointerCapture(e.pointerId);
-    const erase = tool === 'erase';
+    const erase = tool === 'erase', two = tool === 'shape' || tool === 'circuit';
     inkDone = boardRec();
     const p0 = pos(e);
-    cur = { c: color, w: erase ? size * 3 : size, e: erase, pts: tool === 'line' ? [p0, p0] : [p0], line: tool === 'line' };
+    cur = { c: color, w: erase ? size * 3 : size, e: erase, pts: (tool === 'line' || two) ? [p0, p0] : [p0], line: tool === 'line' || two };
+    if (tool === 'shape') { cur.kind = 'shape'; cur.name = shapeSel.value; }
+    if (tool === 'circuit') { cur.kind = 'sym'; cur.name = symSel.value; }
     N.strokes.push(cur); drawAll();
   });
   canvas.addEventListener('pointermove', e => {
