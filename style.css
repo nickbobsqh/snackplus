@@ -1,10 +1,10 @@
-:root{--bg:#380137;--main:#4B0848;--act:#FF6710;--txt:#fff;--sub:#d8c4d7;--onact:#fff;--line:#6a2a68;--r:20px;--md-sys-color-primary:#ff6b2c;--md-sys-color-on-primary:#fff}
-[data-theme=light]{--bg:#E7F1FC;--main:#FFFFFF;--act:#006EDD;--txt:#0d1b2a;--sub:#4a5b6d;--line:#cfe0f2;--onact:#fff;--md-sys-color-primary:#006EDD}
-[data-theme=dark]{--bg:#05080F;--main:#0C1523;--act:#3189ED;--txt:#e8eef7;--sub:#8fa0b6;--line:#1a2a42;--onact:#05080F;--md-sys-color-primary:#3189ED}
-[data-theme=pink]{--bg:#2A0A1B;--main:#3D1227;--act:#FF4F9A;--txt:#ffeef5;--sub:#e0b3c6;--line:#5e2540;--onact:#2A0A1B;--md-sys-color-primary:#FF4F9A}
-[data-theme=green]{--bg:#0E2A1B;--main:#163A26;--act:#33DD89;--txt:#e6f7ee;--sub:#9cc7b0;--line:#245a3b;--onact:#0E2A1B;--md-sys-color-primary:#33DD89}
-[data-theme=cream]{--bg:#F6ECD8;--main:#FFFAF0;--act:#BA6522;--txt:#3a2812;--sub:#7d6a52;--line:#e6d6b8;--onact:#fff;--md-sys-color-primary:#BA6522}
-[data-theme=snack]{--onact:#fff;--md-sys-color-primary:#ff6b2c}
+:root{--bg:#380137;--main:#4B0848;--act:#FF6710;--txt:#fff;--sub:#d8c4d7;--onact:#fff;--line:#6a2a68;--r:20px}
+[data-theme=light]{--bg:#E7F1FC;--main:#FFFFFF;--act:#006EDD;--txt:#0d1b2a;--sub:#4a5b6d;--line:#cfe0f2;--onact:#fff}
+[data-theme=dark]{--bg:#05080F;--main:#0C1523;--act:#3189ED;--txt:#e8eef7;--sub:#8fa0b6;--line:#1a2a42;--onact:#05080F}
+[data-theme=pink]{--bg:#2A0A1B;--main:#3D1227;--act:#FF4F9A;--txt:#ffeef5;--sub:#e0b3c6;--line:#5e2540;--onact:#2A0A1B}
+[data-theme=green]{--bg:#0E2A1B;--main:#163A26;--act:#33DD89;--txt:#e6f7ee;--sub:#9cc7b0;--line:#245a3b;--onact:#0E2A1B}
+[data-theme=cream]{--bg:#F6ECD8;--main:#FFFAF0;--act:#BA6522;--txt:#3a2812;--sub:#7d6a52;--line:#e6d6b8;--onact:#fff}
+[data-theme=snack]{--onact:#fff}
 html,body{margin:0;height:100%}
 input,select,textarea{box-sizing:border-box;max-width:100%}
 body{background:var(--bg);color:var(--txt);font-family:Roboto,system-ui,"Segoe UI",Tahoma,sans-serif;font-size:15px}
@@ -55,17 +55,4 @@ body{transition:background-color .35s ease,color .35s ease}
 .modalbg.on .modal{animation:popIn .3s cubic-bezier(.2,.8,.2,1)}
 .toast{animation:toastIn .3s cubic-bezier(.2,.8,.2,1)}
 .spin{animation:spin 1s linear infinite}
-/* Material Web component integration */
-md-icon-button{--md-sys-color-on-surface: var(--txt);--md-icon-button-icon-size: 24px;--md-icon-button-state-layer-size: 48px}
-md-filled-button,md-outlined-button,md-text-button{--md-sys-color-primary: var(--act);--md-sys-color-on-primary: var(--onact)}
-md-outlined-select,md-outlined-text-field{--md-sys-color-primary: var(--act);--md-sys-color-surface: var(--main)}
-md-icon-button:hover{opacity:1}
-.ib{width:48px;height:48px;border-radius:50%;border:0;background:none;display:grid;place-items:center;color:var(--act);overflow:hidden;padding:0;cursor:pointer}
-.ib:hover{background:rgba(255,255,255,.08)}
-.ib:active{transform:scale(.95)}
-.ib svg.i{width:24px;height:24px;transition:transform .2s}
-.ib:hover svg.i{transform:scale(1.12)}
-.wl{background:var(--main);border:0;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;color:var(--sub);cursor:pointer;transition:all .2s;padding:0}
-.wl:hover{color:var(--act);background:rgba(255,255,255,.1)}
-.wl.on{color:var(--act)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
