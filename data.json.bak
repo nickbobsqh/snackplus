@@ -1,0 +1,41 @@
+{
+  "site": {
+    "recentDays": 90,
+    "newDays": 120
+  },
+  "services": [
+    {
+      "suffix": "Tunes",
+      "url": "/snack-tunes.exe",
+      "description": "SNACK+ Music Player"
+    },
+    {
+      "suffix": "School",
+      "url": "/school",
+      "description": "SNACK+ School Website"
+    }
+  ],
+  "items": [
+    {
+      "id": "sbsp",
+      "type": "show",
+      "title": "SpongeBob SquarePants",
+      "year": 1999,
+      "released": "1999-05-01",
+      "added": "2026-11-14",
+      "genres": [
+        "Animation"
+      ],
+      "rating": 8.2,
+      "description": "The misadventures of a talking sea sponge who works at a fast food restaurant, attends a boating school, and lives in a pineapple under the sea.",
+      "director": "Stephen Hillenburg",
+      "cast": [],
+      "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTotP6M8DcGL-lh05V9oHYolteNXY5mEZyV03EQefRQQYoLDX0PwERk4KoA&s=10",
+      "banner": "https://m.media-amazon.com/images/M/MV5BNDUwNjBkMmUtZjM2My00NmM4LTlmOWQtNWE5YTdmN2Y2MTgxXkEyXkFqcGdeQXRyYW5zY29kZS13b3JrZmxvdw@@._V1_.jpg",
+      "subbed": false,
+      "dubbed": false,
+      "exclusive": false,
+      "seasons": []
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+/* Material Design 3 Color System */
+:root {
+  /* Light scheme - primary orange with supporting colors */
+  --md-sys-color-primary-light: #ff6b2c;
+  --md-sys-color-on-primary-light: #ffffff;
+  --md-sys-color-primary-container-light: #ffd9c0;
+  --md-sys-color-on-primary-container-light: #3d1f00;
+  
+  --md-sys-color-secondary-light: #6d5c5c;
+  --md-sys-color-on-secondary-light: #ffffff;
+  --md-sys-color-secondary-container-light: #f8ddd8;
+  --md-sys-color-on-secondary-container-light: #251314;
+  
+  --md-sys-color-tertiary-light: #7d5260;
+  --md-sys-color-on-tertiary-light: #ffffff;
+  --md-sys-color-tertiary-container-light: #ffd9e3;
+  --md-sys-color-on-tertiary-container-light: #2d1121;
+  
+  --md-sys-color-error-light: #ba1a1a;
+  --md-sys-color-on-error-light: #ffffff;
+  --md-sys-color-error-container-light: #ffdad6;
+  --md-sys-color-on-error-container-light: #410e0b;
+  
+  --md-sys-color-background-light: #fffbfe;
+  --md-sys-color-on-background-light: #1a1620;
+  --md-sys-color-surface-light: #fffbfe;
+  --md-sys-color-on-surface-light: #1a1620;
+  --md-sys-color-surface-variant-light: #f5ddd8;
+  --md-sys-color-on-surface-variant-light: #55443d;
+  
+  --md-sys-color-outline-light: #8b7872;
+  --md-sys-color-outline-variant-light: #d8c2bc;
+  --md-sys-color-shadow-light: #000000;
+  --md-sys-color-scrim-light: #000000;
+  --md-sys-color-inverse-surface-light: #332f35;
+  --md-sys-color-inverse-on-surface-light: #f5eff6;
+  --md-sys-color-inverse-primary-light: #ffb085;
+  
+  /* Dark scheme */
+  --md-sys-color-primary-dark: #ffb085;
+  --md-sys-color-on-primary-dark: #621c00;
+  --md-sys-color-primary-container-dark: #8c3d1f;
+  --md-sys-color-on-primary-container-dark: #ffd9c0;
+  
+  --md-sys-color-secondary-dark: #dcc1bc;
+  --md-sys-color-on-secondary-dark: #3e282a;
+  --md-sys-color-secondary-container-dark: #56444a;
+  --md-sys-color-on-secondary-container-dark: #f8ddd8;
+  
+  --md-sys-color-tertiary-dark: #f0b8cc;
+  --md-sys-color-on-tertiary-dark: #462839;
+  --md-sys-color-tertiary-container-dark: #633d50;
+  --md-sys-color-on-tertiary-container-dark: #ffd9e3;
+  
+  --md-sys-color-error-dark: #ffb4ab;
+  --md-sys-color-on-error-dark: #690005;
+  --md-sys-color-error-container-dark: #93000a;
+  --md-sys-color-on-error-container-dark: #ffdad6;
+  
+  --md-sys-color-background-dark: #1a1620;
+  --md-sys-color-on-background-dark: #ede7f0;
+  --md-sys-color-surface-dark: #1a1620;
+  --md-sys-color-on-surface-dark: #ede7f0;
+  --md-sys-color-surface-variant-dark: #55443d;
+  --md-sys-color-on-surface-variant-dark: #d8c2bc;
+  
+  --md-sys-color-outline-dark: #9f8d86;
+  --md-sys-color-outline-variant-dark: #55443d;
+  --md-sys-color-shadow-dark: #000000;
+  --md-sys-color-scrim-dark: #000000;
+  --md-sys-color-inverse-surface-dark: #ede7f0;
+  --md-sys-color-inverse-on-surface-dark: #332f35;
+  --md-sys-color-inverse-primary-dark: #ff6b2c;
+  
+  /* Active scheme (defaults to light) */
+  --md-sys-color-primary: var(--md-sys-color-primary-light);
+  --md-sys-color-on-primary: var(--md-sys-color-on-primary-light);
+  --md-sys-color-primary-container: var(--md-sys-color-primary-container-light);
+  --md-sys-color-on-primary-container: var(--md-sys-color-on-primary-container-light);
+  
+  --md-sys-color-secondary: var(--md-sys-color-secondary-light);
+  --md-sys-color-on-secondary: var(--md-sys-color-on-secondary-light);
+  --md-sys-color-secondary-container: var(--md-sys-color-secondary-container-light);
+  --md-sys-color-on-secondary-container: var(--md-sys-color-on-secondary-container-light);
+  
+  --md-sys-color-tertiary: var(--md-sys-color-tertiary-light);
+  --md-sys-color-on-tertiary: var(--md-sys-color-on-tertiary-light);
+  --md-sys-color-tertiary-container: var(--md-sys-color-tertiary-container-light);
+  --md-sys-color-on-tertiary-container: var(--md-sys-color-on-tertiary-container-light);
+  
+  --md-sys-color-error: var(--md-sys-color-error-light);
+  --md-sys-color-on-error: var(--md-sys-color-on-error-light);
+  --md-sys-color-error-container: var(--md-sys-color-error-container-light);
+  --md-sys-color-on-error-container: var(--md-sys-color-on-error-container-light);
+  
+  --md-sys-color-background: var(--md-sys-color-background-light);
+  --md-sys-color-on-background: var(--md-sys-color-on-background-light);
+  --md-sys-color-surface: var(--md-sys-color-surface-light);
+  --md-sys-color-on-surface: var(--md-sys-color-on-surface-light);
+  --md-sys-color-surface-variant: var(--md-sys-color-surface-variant-light);
+  --md-sys-color-on-surface-variant: var(--md-sys-color-on-surface-variant-light);
+  
+  --md-sys-color-outline: var(--md-sys-color-outline-light);
+  --md-sys-color-outline-variant: var(--md-sys-color-outline-variant-light);
+  --md-sys-color-shadow: var(--md-sys-color-shadow-light);
+  --md-sys-color-scrim: var(--md-sys-color-scrim-light);
+  --md-sys-color-inverse-surface: var(--md-sys-color-inverse-surface-light);
+  --md-sys-color-inverse-on-surface: var(--md-sys-color-inverse-on-surface-light);
+  --md-sys-color-inverse-primary: var(--md-sys-color-inverse-primary-light);
+  
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-sys-color-primary: var(--md-sys-color-primary-dark);
+    --md-sys-color-on-primary: var(--md-sys-color-on-primary-dark);
+    --md-sys-color-primary-container: var(--md-sys-color-primary-container-dark);
+    --md-sys-color-on-primary-container: var(--md-sys-color-on-primary-container-dark);
+    
+    --md-sys-color-secondary: var(--md-sys-color-secondary-dark);
+    --md-sys-color-on-secondary: var(--md-sys-color-on-secondary-dark);
+    --md-sys-color-secondary-container: var(--md-sys-color-secondary-container-dark);
+    --md-sys-color-on-secondary-container: var(--md-sys-color-on-secondary-container-dark);
+    
+    --md-sys-color-tertiary: var(--md-sys-color-tertiary-dark);
+    --md-sys-color-on-tertiary: var(--md-sys-color-on-tertiary-dark);
+    --md-sys-color-tertiary-container: var(--md-sys-color-tertiary-container-dark);
+    --md-sys-color-on-tertiary-container: var(--md-sys-color-on-tertiary-container-dark);
+    
+    --md-sys-color-error: var(--md-sys-color-error-dark);
+    --md-sys-color-on-error: var(--md-sys-color-on-error-dark);
+    --md-sys-color-error-container: var(--md-sys-color-error-container-dark);
+    --md-sys-color-on-error-container: var(--md-sys-color-on-error-container-dark);
+    
+    --md-sys-color-background: var(--md-sys-color-background-dark);
+    --md-sys-color-on-background: var(--md-sys-color-on-background-dark);
+    --md-sys-color-surface: var(--md-sys-color-surface-dark);
+    --md-sys-color-on-surface: var(--md-sys-color-on-surface-dark);
+    --md-sys-color-surface-variant: var(--md-sys-color-surface-variant-dark);
+    --md-sys-color-on-surface-variant: var(--md-sys-color-on-surface-variant-dark);
+    
+    --md-sys-color-outline: var(--md-sys-color-outline-dark);
+    --md-sys-color-outline-variant: var(--md-sys-color-outline-variant-dark);
+    --md-sys-color-shadow: var(--md-sys-color-shadow-dark);
+    --md-sys-color-scrim: var(--md-sys-color-scrim-dark);
+    --md-sys-color-inverse-surface: var(--md-sys-color-inverse-surface-dark);
+    --md-sys-color-inverse-on-surface: var(--md-sys-color-inverse-on-surface-dark);
+    --md-sys-color-inverse-primary: var(--md-sys-color-inverse-primary-dark);
+    
+    color-scheme: dark;
+  }
+}
+
+/* Material Web component integration */
+html {
+  background-color: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-background);
+}
+
+body {
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Typography tokens */
+:root {
+  --md-sys-typescale-display-large: 3.56rem;
+  --md-sys-typescale-display-medium: 2.81rem;
+  --md-sys-typescale-display-small: 2.25rem;
+  --md-sys-typescale-headline-large: 2rem;
+  --md-sys-typescale-headline-medium: 1.75rem;
+  --md-sys-typescale-headline-small: 1.5rem;
+  --md-sys-typescale-title-large: 1.375rem;
+  --md-sys-typescale-title-medium: 1rem;
+  --md-sys-typescale-title-small: 0.875rem;
+  --md-sys-typescale-body-large: 1rem;
+  --md-sys-typescale-body-medium: 0.875rem;
+  --md-sys-typescale-body-small: 0.75rem;
+  --md-sys-typescale-label-large: 0.75rem;
+  --md-sys-typescale-label-medium: 0.6875rem;
+  --md-sys-typescale-label-small: 0.6125rem;
+}
